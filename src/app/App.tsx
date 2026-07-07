@@ -22,13 +22,18 @@ export default function App() {
       const data = await response.json();
 
       if (data.length > 0) {
-        const { lat, lon } = data[0];
+        const { lat, lon, boundingbox } = data[0];
+        const [south, north, west, east] = boundingbox.map(parseFloat);
+
+        
+        const latitudeDelta = Math.max(north - south, 0.01) * 1.5;
+        const longitudeDelta = Math.max(east - west, 0.01) * 1.5;
 
         mapRef.current?.animateToRegion({
           latitude: parseFloat(lat),
           longitude: parseFloat(lon),
-          latitudeDelta: 0.15,
-          longitudeDelta: 0.15,
+          latitudeDelta,
+          longitudeDelta,
         }, 1000);
       } else {
         Alert.alert('Error', 'No se encontró la ubicación.');
