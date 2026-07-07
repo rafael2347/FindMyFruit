@@ -8,7 +8,7 @@
     "scheme": "findmyfriut",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/favicon.png"
     },
     "android": {
       "adaptiveIcon": {
